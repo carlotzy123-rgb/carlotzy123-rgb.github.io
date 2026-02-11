@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Questin for my babi</title>
+    <style>
+        :root {
+            --valentine-red: #ff4d6d;
+            --valentine-pink: #ff85a1;
+            --soft-white: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--soft-white);
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Floating Balloon Background */
+        .balloon {
+            position: absolute;
+            bottom: -50px;
+            font-size: 2rem;
+            user-select: none;
+            z-index: 1;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) translateX(0); opacity: 1; }
+            100% { transform: translateY(-110vh) translateX(50px); opacity: 0; }
+        }
+
+        /* Main Card */
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            z-index: 10;
+            border: 5px solid var(--valentine-pink);
+            max-width: 90%;
+        }
+
+        h1 {
+            color: var(--valentine-red);
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            height: 100px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yes-btn {
+            background-color: var(--valentine-red);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #yes-btn:hover {
+            transform: scale(1.1);
+        }
+
+        #no-btn {
+            background-color: #888;
+            color: white;
+            position: absolute; /* Allows JS to move it freely */
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="quiz-card">
+        <h1 id="question">Tinatanong ni John Carlo bibe your no#1 Loyal boy in your life</h1>
+        <h1 id="question">Babi Mahal mo bako? ❤️</h1>
+        <div class="btn-container">
+            <button id="yes-btn">YES</button>
+            <button id="no-btn">No</button>
+        </div>
+    </div>
+
+    <div class="card hidden" id="success-card">
+        <h1>Sabi na mahal mo den ako I love you always BaBi! 🥰</h1>
+        <p style="font-size: 1.2rem; color: #ff4d6d;">See you  on your birthday♡</p>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNzh6Ymt4Z3M4Z3MwaG9yeXo0eXN4eXN4eXN4eXN4eXN4eXN4eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/c76IJLufpNwSULPk77/giphy.gif" alt="Happy Hearts" width="200">
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const quizCard = document.getElementById('quiz-card');
+        const successCard = document.getElementById('success-card');
+
+        // Initial position for the No button (right side of center)
+        const centerOffset = 80;
+        noBtn.style.left = (window.innerWidth / 2 + centerOffset) + 'px';
+        noBtn.style.top = (window.innerHeight / 2) + 'px';
+
+        // Make the No button run away
+        const moveNoButton = () => {
+            // Calculate random coordinates within the viewport
+            const padding = 50;
+            const newX = Math.random() * (window.innerWidth - noBtn.offsetWidth - padding);
+            const newY = Math.random() * (window.innerHeight - noBtn.offsetHeight - padding);
+            
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+        };
+
+        // Move on hover or proximity
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault(); // Just in case they are fast enough!
+            moveNoButton();
+        });
+
+        // Yes button click logic
+        yesBtn.addEventListener('click', () => {
+            quizCard.classList.add('hidden');
+            noBtn.classList.add('hidden');
+            successCard.classList.remove('hidden');
+            // Trigger extra balloons
+            for(let i=0; i<20; i++) setTimeout(createBalloon, i * 100);
+        });
+
+        // Balloon Background Generator
+        function createBalloon() {
+            const emojis = ['🎈', '❤️', '💖', '💐', '🍭'];
+            const b = document.createElement('div');
+            b.className = 'balloon';
+            b.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            b.style.left = Math.random() * 100 + 'vw';
+            b.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.body.appendChild(b);
+
+            setTimeout(() => b.remove(), 6000);
+        }
+
+        setInterval(createBalloon, 400);
+    </script>
+</body>
+</html>
